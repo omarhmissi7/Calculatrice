@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="apple-calculator.png">
+<title>Calculator</title>
+
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.div1{
+    border: 3px dashed black;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px black;
+}
+.div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+button {
+    width: 60px;
+    height: 60px;
+    font-size: 25px;
+    font-weight: 900;
+    font-family: "arial black";
+    background-color: #ff8400;
+    margin: 6px;box-shadow: 0 0 15px #ff8400;
+    border: none;
+    border-radius: 20px;
+    transition: 200ms;
+}
+button:hover{
+    transform: scale(0.95);
+}
+#res{
+    background-color: gray;
+    margin: 6px;
+    padding: 20px;
+    font-weight: 900;
+    color: #fff;
+    font-size: 30px;
+    min-width: 250px;
+    border-radius: 20px;
+    border: 5px solid black;
+    transition: 200ms;
+}
+</style>
+</head>
+
+<body>
+
+<div class="div1">
+    <div id="res">0</div>
+
+    <div class="div">
+        <button onclick="clearCalc()">C</button>
+        <button onclick="addOp('/')">/</button>
+        <button onclick="addOp('*')">*</button>
+        <button onclick="addOp('-')">-</button>
+
+        <button onclick="addNum('1')">1</button>
+        <button onclick="addNum('2')">2</button>
+        <button onclick="addNum('3')">3</button>
+        <button onclick="addOp('+')">+</button>
+
+        <button onclick="addNum('4')">4</button>
+        <button onclick="addNum('5')">5</button>
+        <button onclick="addNum('6')">6</button>
+        <button onclick="calc()">=</button>
+
+        <button onclick="addNum('7')">7</button>
+        <button onclick="addNum('8')">8</button>
+        <button onclick="addNum('9')">9</button>
+        <button onclick="addNum('.')">.</button>
+
+        <button onclick="addNum('0')">0</button>
+    </div>
+</div>
+
+<script>
+let sent = "";
+let result = document.getElementById("res");
+
+
+function addNum(num){
+    sent += num;
+    result.innerHTML = sent;
+}
+
+
+function addOp(op){
+    sent += op;
+    result.innerHTML = sent;
+}
+
+
+function calc(){
+    try {
+        let final = eval(sent);
+        result.innerHTML = final;
+        sent = final.toString();
+    } catch {
+        result.innerHTML = "Error";
+        sent = "";
+    }
+}
+
+
+function clearCalc(){
+    sent = "";
+    result.innerHTML = "0";
+}
+</script>
+
+</body>
+</html>
